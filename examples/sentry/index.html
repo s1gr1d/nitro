@@ -1,16 +1,142 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Nitro Starter</title>
-</head>
-<body>
-  <main class="card">
-    <h1>This is your brand new Nitro project 🚀</h1>
-    <p>Get started by editing the <code>index.html</code> or <code>routes/api/index.ts</code></p>
-    <p>Learn more from 📖 <a href="https://v3.nitro.build/docs" target="_blank" rel="noopener noreferrer">Nitro Documentation</a></p>
-    <pre class="api"><code>{{{ serverFetch("/api") }}}</code></pre>
-  </main>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Sentry x Nitro</title>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family:
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+        background: radial-gradient(circle at top, #2b2140, #16121f 60%);
+        color: #f6f4fb;
+        display: flex;
+        justify-content: center;
+        padding: 4rem 1.5rem;
+      }
+      main {
+        width: 100%;
+        max-width: 720px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        color: #c9beff;
+      }
+      .brand span {
+        width: 0.75rem;
+        height: 0.75rem;
+        border-radius: 999px;
+        background: #7553ff;
+        box-shadow: 0 0 18px #7553ff;
+      }
+      h1 {
+        font-size: clamp(1.8rem, 4vw, 2.6rem);
+        margin: 1rem 0 0.5rem;
+      }
+      p.lead {
+        color: #b3aac6;
+        line-height: 1.6;
+        margin-top: 0;
+      }
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+      .routes {
+        display: grid;
+        gap: 0.75rem;
+        margin-top: 2rem;
+      }
+      a.route {
+        display: block;
+        text-decoration: none;
+        color: inherit;
+        border: 1px solid #362d59;
+        border-radius: 14px;
+        padding: 1rem 1.25rem;
+        background: rgba(54, 45, 89, 0.25);
+        transition:
+          border-color 0.15s,
+          transform 0.15s;
+      }
+      a.route:hover {
+        border-color: #7553ff;
+        transform: translateY(-2px);
+      }
+      a.route strong {
+        color: #f6f4fb;
+      }
+      a.route small {
+        display: block;
+        color: #b3aac6;
+        margin-top: 0.35rem;
+      }
+      footer {
+        margin-top: 2.5rem;
+        color: #7a7391;
+        font-size: 0.85rem;
+      }
+      footer a {
+        color: #c9beff;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="brand"><span></span> Sentry x Nitro</div>
+      <h1>Break things on purpose.</h1>
+      <p class="lead">
+        Each route triggers a different Sentry feature. Add your DSN to
+        <code>instrument.mjs</code> (or a <code>.env</code> file), click around, then watch the
+        errors, traces, and logs land in your Sentry dashboard.
+      </p>
+
+      <div class="routes">
+        <a class="route" href="/api/kaboom">
+          <strong><code>GET /api/kaboom</code></strong>
+          <small>Throw an unhandled error and watch it become an Issue.</small>
+        </a>
+        <a class="route" href="/api/butterfingers">
+          <strong><code>GET /api/butterfingers</code></strong>
+          <small>Catch an error yourself and report it with captureException.</small>
+        </a>
+        <a class="route" href="/api/scenic-route">
+          <strong><code>GET /api/scenic-route</code></strong>
+          <small>Take the long way round with nested performance spans.</small>
+        </a>
+        <a class="route" href="/api/dear-diary">
+          <strong><code>GET /api/dear-diary</code></strong>
+          <small>Send structured logs with Sentry.logger.</small>
+        </a>
+        <a class="route" href="/api/nothing-to-see-here">
+          <strong><code>GET /api/nothing-to-see-here</code></strong>
+          <small>A 4xx that Sentry deliberately ignores.</small>
+        </a>
+      </div>
+
+      <footer>
+        New here? Read the
+        <a
+          href="https://docs.sentry.io/platforms/javascript/guides/nitro/"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Sentry for Nitro guide</a
+        >.
+      </footer>
+    </main>
+  </body>
 </html>

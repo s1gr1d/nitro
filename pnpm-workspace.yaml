@@ -30,6 +30,8 @@ allowBuilds:
   # Blocked
   "@parcel/watcher": false
   "@prisma/client": false
+  # Only downloads the source-map upload binary, not needed for the sentry example demo.
+  "@sentry/cli": false
   esbuild: false
   keytar: false
   sharp: false
